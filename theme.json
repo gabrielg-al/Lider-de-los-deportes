@@ -13,13 +13,13 @@
 			"defaultGradients": false,
 			"defaultDuotone": false,
 			"palette": [
-				{ "slug": "primary", "name": "Primario", "color": "#0B6E3A" },
-				{ "slug": "accent", "name": "Acento", "color": "#D52B1E" },
-				{ "slug": "highlight", "name": "Destacado", "color": "#F9E300" },
-				{ "slug": "base", "name": "Fondo", "color": "#FFFFFF" },
-				{ "slug": "surface", "name": "Superficie", "color": "#F3F4F6" },
-				{ "slug": "contrast", "name": "Texto", "color": "#111827" },
-				{ "slug": "muted", "name": "Texto secundario", "color": "#6B7280" }
+				{ "slug": "primary", "name": "Rojo logo", "color": "#D20200" },
+				{ "slug": "accent", "name": "Rojo sombra", "color": "#980800" },
+				{ "slug": "contrast", "name": "Negro", "color": "#181818" },
+				{ "slug": "muted", "name": "Gris texto", "color": "#5F5F5F" },
+				{ "slug": "border", "name": "Borde", "color": "#ECE6E4" },
+				{ "slug": "surface", "name": "Superficie", "color": "#F6F3F2" },
+				{ "slug": "base", "name": "Blanco", "color": "#FFFFFF" }
 			]
 		},
 		"typography": {
@@ -74,6 +74,31 @@
 			"link": {
 				"color": { "text": "var(--wp--preset--color--primary)" },
 				":hover": { "color": { "text": "var(--wp--preset--color--accent)" } }
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "var(--wp--preset--color--base)"
+				},
+				"border": { "radius": "6px" },
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--small)",
+					"fontWeight": "700",
+					"letterSpacing": "0.04em",
+					"textTransform": "uppercase"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--accent)",
+						"text": "var(--wp--preset--color--base)"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var(--wp--preset--color--accent)",
+						"text": "var(--wp--preset--color--base)"
+					}
+				}
 			},
 			"heading": {
 				"typography": { "fontWeight": "800", "lineHeight": "1.2" }

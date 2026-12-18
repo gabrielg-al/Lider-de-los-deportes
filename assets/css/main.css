@@ -1,8 +1,12 @@
-/* Cabecera */
+/* Cabecera: el fondo es el mismo rojo del logo (#D20200), así el cuadrado del logo se funde con la barra */
 .site-header {
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--base);
-	padding-block: var(--wp--preset--spacing--20);
+	padding-block: var(--wp--preset--spacing--10);
+}
+
+.site-header__logo img {
+	display: block;
 }
 
 .site-header a {
@@ -34,10 +38,14 @@ body.home:not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-tit
 	font-size: var(--wp--preset--font-size--xx-large);
 }
 
-/* Etiqueta de categoría */
+/* Etiqueta de categoría: rojo logo sobre blanco (5.6:1) */
 .wp-block-post-terms a {
-	color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--primary);
 	text-decoration: none;
+}
+
+.wp-block-post-terms a:hover {
+	color: var(--wp--preset--color--accent);
 }
 
 /* Metadatos del artículo */
