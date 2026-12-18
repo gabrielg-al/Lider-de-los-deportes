@@ -38,14 +38,10 @@ body.home:not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-tit
 	font-size: var(--wp--preset--font-size--xx-large);
 }
 
-/* Etiqueta de categoría: rojo logo sobre blanco (5.6:1) */
+/* Etiqueta de categoría. El color va en theme.json (core/post-terms) para que
+   los estilos de sección, como "Sección oscura", puedan cambiarlo. */
 .wp-block-post-terms a {
-	color: var(--wp--preset--color--primary);
 	text-decoration: none;
-}
-
-.wp-block-post-terms a:hover {
-	color: var(--wp--preset--color--accent);
 }
 
 /* Metadatos del artículo */
@@ -71,4 +67,147 @@ body.home:not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-tit
 
 .site-footer a {
 	color: inherit;
+}
+
+/* ------------------------------------------------------------------
+   Contenido de las notas
+   Los selectores llevan .is-layout-constrained para ganarle a los
+   estilos de diseño que WordPress genera para el bloque.
+   ------------------------------------------------------------------ */
+
+/* Ritmo de lectura: más aire entre párrafos que el blockGap global */
+.wp-block-post-content.is-layout-constrained > * + * {
+	margin-block-start: 1.25rem;
+}
+
+/* Subtítulos dentro de la nota: separados del bloque anterior, pegados al siguiente */
+.wp-block-post-content.is-layout-constrained > :is(h2, h3, h4) {
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.wp-block-post-content.is-layout-constrained > :is(h2, h3, h4) + * {
+	margin-block-start: var(--wp--preset--spacing--20);
+}
+
+/* Enlaces del texto: subrayado fino y separado de las letras */
+.wp-block-post-content a:where(:not(.wp-element-button)) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+/* Listas */
+.wp-block-post-content :is(ul, ol):not(.wp-block-latest-posts) {
+	padding-inline-start: 1.25em;
+}
+
+.wp-block-post-content li + li {
+	margin-block-start: 0.4em;
+}
+
+.wp-block-post-content li::marker {
+	color: var(--wp--preset--color--primary);
+	font-weight: 700;
+}
+
+/* Código (algunas notas lo usan para pegar tuits): que nunca ensanche la página */
+.wp-block-code code {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* Insertado que WordPress no puede mostrar (p. ej. videos de Facebook): functions.php
+   lo convierte en este enlace */
+.futbolbo-embed-link {
+	display: block;
+	padding: var(--wp--preset--spacing--30);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 6px;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--primary);
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.futbolbo-embed-link:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+/* Últimas entradas (insertado dentro de algunas notas) */
+.wp-block-latest-posts.wp-block-latest-posts__list {
+	padding: 0;
+	list-style: none;
+}
+
+.wp-block-latest-posts__list li {
+	margin: 0;
+	padding-block: var(--wp--preset--spacing--20);
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-latest-posts__list li:first-child {
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-latest-posts__post-title {
+	color: var(--wp--preset--color--contrast);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wp-block-latest-posts__post-title:hover {
+	color: var(--wp--preset--color--primary);
+}
+
+/* Separador */
+:root .wp-block-separator {
+	border: 0;
+	border-top: 1px solid var(--wp--preset--color--line);
+	opacity: 1;
+}
+
+/* Tablas (para resultados y posiciones más adelante) */
+.wp-block-table table {
+	border-collapse: collapse;
+	width: 100%;
+	font-variant-numeric: tabular-nums;
+}
+
+:root .wp-block-table :is(th, td) {
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	padding: 0.5em 0.75em;
+	text-align: left;
+}
+
+:root .wp-block-table th {
+	font-size: var(--wp--preset--font-size--small);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------
+   Estilo de bloque "Etiqueta" (Términos de la entrada)
+   Píldora roja con texto blanco (5.6:1), para fotos destacadas y portadas.
+   ------------------------------------------------------------------ */
+.wp-block-post-terms.is-style-etiqueta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+.wp-block-post-terms.is-style-etiqueta .wp-block-post-terms__separator {
+	display: none;
+}
+
+.wp-block-post-terms.is-style-etiqueta a {
+	background: var(--wp--preset--color--primary);
+	border-radius: 4px;
+	color: var(--wp--preset--color--base);
+	line-height: 1;
+	padding: 0.35em 0.6em;
+}
+
+.wp-block-post-terms.is-style-etiqueta a:hover {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
 }
