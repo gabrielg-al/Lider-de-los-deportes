@@ -1,6 +1,6 @@
 # FutbolBO — tema de bloques
 
-Tema base para el portal de noticias deportivas. Sin dependencias ni proceso de build.
+Tema de bloques para **El Líder de los Deportes** (liderdelosdeportes.com). Sin dependencias ni proceso de build.
 
 ## Estructura
 
@@ -15,26 +15,47 @@ futbolbo/
 └── patterns/               Bloques prearmados (grilla de noticias)
 ```
 
-## Desarrollo local con wp-env (requiere Docker y Node)
+## Desarrollo local con WordPress Studio
+
+El sitio local (`~/Studio/lider-de-los-deportes`) está configurado igual que producción:
+
+| Ajuste | Valor |
+|---|---|
+| WordPress | 6.9 (misma versión que el sitio en vivo) |
+| Zona horaria / idioma | `America/La_Paz` / `es_ES` |
+| Enlaces permanentes | `/%category%/%postname%/`, con `/category/` y `/tag/` como base |
+| Contenido | Importado del sitio en vivo (export del 18-12-2026) |
+| Plugins | Rank Math SEO, Create Block Theme, WordPress Importer |
+
+**Rank Math debe estar activo en local:** algunas notas toman la categoría de su URL de la "categoría principal" de Rank Math. Sin el plugin, esas URLs cambian.
 
 ```bash
-cd futbolbo
-npx @wordpress/env start
+studio status                 # URL local, versión de WordPress y PHP
+studio start --skip-browser   # iniciar el sitio
+studio wp theme activate futbolbo
 ```
-
-- Sitio: http://localhost:8888
-- Admin: http://localhost:8888/wp-admin (usuario `admin`, contraseña `password`)
-- Activa el tema en Apariencia → Temas.
 
 ## Flujo de trabajo
 
-1. Diseña en el Editor del sitio (Apariencia → Editor).
-2. Guarda los cambios en los archivos del tema con Create Block Theme → "Save Changes to Theme".
-3. Revisa el diff y haz commit en git.
-4. Sube el tema a staging, pruébalo y recién después actívalo en producción.
+1. Edita los archivos del tema, o diseña en el Editor del sitio (Apariencia → Editor).
+2. Si usaste el Editor: **Create Block Theme → "Save Changes to Theme"**, y después borra las personalizaciones guardadas en la base de datos. Si no lo haces, la copia de la base de datos tapa los archivos y los cambios en los `.html` "no funcionan".
+3. Revisa el diff y haz commit.
+4. Para publicar, genera el .zip del tema y súbelo en el sitio en vivo (Hostinger) en **Apariencia → Temas → Añadir nuevo → Subir tema**:
 
-## Próximos pasos sugeridos
+   ```bash
+   git archive --format=zip --prefix=futbolbo/ -o ../futbolbo.zip HEAD
+   ```
 
-- Plantilla `tag.html` para páginas de equipo (escudo, descripción, últimas notas).
-- Bloques propios en React con `npx @wordpress/create-block`: tabla de posiciones, ficha de partido.
-- Fuente propia autoalojada (agregarla en theme.json → fontFamilies con fontFace).
+   Nunca subas la base de datos local al sitio en vivo: pisaría las notas publicadas después del export.
+
+## Reglas
+
+- **No anidar ni renombrar categorías.** La categoría forma parte de la URL de cada nota; cualquier cambio necesita una redirección 301 en Rank Math.
+- **Probar en WordPress 6.9**, la versión de producción.
+- Nombres y slugs en español (`futbolbo/grilla-noticias`).
+
+## Hoja de ruta
+
+- **v1.0 — Rediseño:** sistema de diseño, plantillas, rendimiento/SEO/accesibilidad, lanzamiento.
+- **v1.1 — Páginas de equipo:** plugin `futbolbo-datos` con la taxonomía `equipo` (escudo, ciudad, estadio).
+- **v1.2 — Fixture y tablas de posiciones:** partidos, tabla, ficha de partido, barra de resultados.
