@@ -131,3 +131,37 @@ Reglas:
 - **No hay bajada debajo del título.** Hoy los extractos de las notas son créditos de foto ("ARCHIVO", "LA VERDE FBF"). Se puede agregar cuando los extractos sean resúmenes de una oración.
 - **No se muestran las descripciones de categoría.** Hoy son notas internas ("contenido secundario", "alto tráfico de búsqueda"); se pueden mostrar cuando se reescriban.
 - **No hay comentarios.** En 8 meses el sitio recibió 12, todos sin aprobar.
+
+## Rendimiento, SEO y accesibilidad
+
+Medido con Lighthouse 12 (teléfono, 4G lenta simulada) el 18-12-2026, con compresión gzip como en producción.
+
+| Página | Rendimiento | LCP | Peso | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|---|---|---|
+| Portada | 98 | 2.5 s | 382 KB | 100 | 100 | 92* |
+| Nota | 98 | 2.3 s | 238 KB | 100 | 100 | 100 |
+| Sección | 97 | 2.6 s | 287 KB | 100 | 100 | 100 |
+| *Sitio en vivo hoy (Newsup), portada* | *64* | *11.0 s* | *4.6 MB* | *84* | *79* | *92* |
+
+\* Le falta la meta descripción de la portada, que es un ajuste de Rank Math y no del tema.
+
+Lo que hace el tema (`inc/rendimiento.php`):
+
+- **La foto más grande carga primero.** La foto principal de la portada y la primera de cada sección llevan `fetchpriority="high"` y no son lazy. Son el LCP.
+- **Cada foto declara su tamaño real en pantalla.** El atributo `sizes` dice 120 px en teléfono, 45vw en tableta y 390 px en escritorio, así un teléfono baja la miniatura y no la foto de 768 px. Las tarjetas fuera de la grilla principal (portada, relacionadas, 404) se cargan solo al acercarse a la pantalla.
+- **Las dos fuentes principales se precargan.** La cursiva no.
+- **Se quita el script de emojis de WordPress** (unos 6 KB por página).
+- **Sin jQuery y sin código de terceros.** Solo cargan dos scripts pequeños de WordPress, para el menú y el buscador.
+
+SEO:
+
+- **Rank Math genera los datos para Google;** el tema no los duplica.
+- **Las migas de la nota (`[futbolbo_migas]`) usan las de Rank Math cuando están activadas,** así el texto visible coincide con el BreadcrumbList. Si no están activadas, el tema muestra la misma ruta.
+- **Cada página tiene un solo H1,** y los títulos siguen el orden h1 → h2 → h3.
+
+Accesibilidad:
+
+- **Anillo de foco visible al navegar con teclado:** rojo sobre fondo claro y blanco sobre la cabecera, el pie y las secciones oscuras.
+- **Con "reducir movimiento" activado en el teléfono, no hay animaciones.**
+- **Los enlaces que no dicen adónde llevan tienen texto para lectores de pantalla.** Por ejemplo, "Ver todo" lleva el nombre de la sección y los botones de compartir avisan "se abre en una pestaña nueva".
+- **WordPress agrega el enlace "Saltar al contenido" y la etiqueta `lang="es"`.**

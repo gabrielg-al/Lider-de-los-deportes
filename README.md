@@ -10,7 +10,9 @@ futbolbo/
 ├── theme.json              Colores, tipografías, espaciados y estilos globales
 ├── functions.php           Carga de CSS, estilos de bloque, insertados que fallan
 ├── inc/plantillas.php      Categoría principal, consultas por sección, relacionadas,
-│                           menú activo y shortcodes (compartir, año)
+│                           menú activo y shortcodes (compartir, migas, año)
+├── inc/rendimiento.php     Prioridad y tamaño de las fotos, precarga de fuentes,
+│                           sin script de emojis
 ├── DESIGN.md               Reglas de diseño: qué hay en theme.json y por qué
 ├── assets/css/main.css     CSS que theme.json no cubre
 ├── assets/fonts/           Oswald y Source Sans 3 (con sus licencias)

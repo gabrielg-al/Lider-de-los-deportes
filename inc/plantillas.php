@@ -233,6 +233,44 @@ add_shortcode(
 );
 
 /**
+ * [futbolbo_migas]: ruta de navegación de la nota ("Inicio › Fútbol Nacional").
+ *
+ * Usa las migas de Rank Math cuando están activadas (Rank Math → Ajustes
+ * generales → Migas de pan), así el texto visible coincide con los datos
+ * estructurados que lee Google. Si no lo están, muestra la misma ruta armada por
+ * el tema, sin datos estructurados.
+ */
+add_shortcode(
+	'futbolbo_migas',
+	function () {
+		$abrir  = '<nav aria-label="' . esc_attr__( 'Ruta de navegación', 'futbolbo' ) . '" class="migas"><p>';
+		$cerrar = '</p></nav>';
+
+		if ( function_exists( 'rank_math_get_breadcrumbs' ) ) {
+			$migas = rank_math_get_breadcrumbs(
+				array(
+					'wrap_before' => $abrir,
+					'wrap_after'  => $cerrar,
+				)
+			);
+			if ( '' !== trim( wp_strip_all_tags( $migas ) ) ) {
+				return $migas;
+			}
+		}
+
+		if ( ! is_singular( 'post' ) ) {
+			return '';
+		}
+		$principal = futbolbo_categoria_principal( get_queried_object_id() );
+		$html      = sprintf( '<a href="%s">%s</a>', esc_url( home_url( '/' ) ), esc_html__( 'Inicio', 'futbolbo' ) );
+		if ( $principal ) {
+			$html .= '<span class="separator"> › </span>' . sprintf( '<a href="%s">%s</a>', esc_url( get_term_link( $principal ) ), esc_html( $principal->name ) );
+		}
+		return $abrir . $html . $cerrar;
+	}
+);
+
+/**
  * [futbolbo_anio]: año actual, para el pie de página.
  */
 add_shortcode(

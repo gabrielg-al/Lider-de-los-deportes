@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require get_theme_file_path( 'inc/plantillas.php' );
+require get_theme_file_path( 'inc/rendimiento.php' );
 
 /**
  * Carga el CSS del tema en el sitio y en el editor. La versión es la fecha del

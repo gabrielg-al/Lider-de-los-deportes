@@ -623,3 +623,57 @@ h1.seccion-titulo {
 body.category .news-grid .wp-block-post-terms {
 	display: none;
 }
+
+/* ------------------------------------------------------------------
+   Ruta de navegación (migas) de la nota: "Inicio › Fútbol Nacional".
+   Reemplaza la etiqueta de categoría y se ve igual: la sección en rojo.
+   ------------------------------------------------------------------ */
+.migas p {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	margin: 0;
+	text-transform: uppercase;
+}
+
+.migas a {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.migas p > a:last-of-type {
+	color: var(--wp--preset--color--primary);
+}
+
+.migas a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+/* ------------------------------------------------------------------
+   Accesibilidad
+   ------------------------------------------------------------------ */
+
+/* Foco visible al navegar con teclado: anillo rojo sobre fondo claro y
+   blanco sobre la cabecera roja, el pie y las secciones oscuras */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
+
+:is(.site-header, .site-footer, .is-style-seccion-oscura, .wp-block-navigation__responsive-container.is-menu-open) :focus-visible {
+	outline-color: var(--wp--preset--color--base);
+}
+
+/* Quien pidió menos movimiento en su teléfono no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
