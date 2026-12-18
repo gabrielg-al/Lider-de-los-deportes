@@ -1,12 +1,26 @@
-/* Cabecera: el fondo es el mismo rojo del logo (#D20200), así el cuadrado del logo se funde con la barra */
+/* Texto solo para lectores de pantalla (títulos ocultos, aclaraciones de enlaces) */
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+/* ------------------------------------------------------------------
+   Cabecera
+   El fondo es el mismo rojo del logo (#D20200), así el cuadrado del logo
+   se funde con la barra.
+   ------------------------------------------------------------------ */
 .site-header {
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--base);
 	padding-block: var(--wp--preset--spacing--10);
-}
-
-.site-header__logo img {
-	display: block;
 }
 
 .site-header a {
@@ -14,11 +28,127 @@
 	text-decoration: none;
 }
 
-/* Grilla de noticias: la primera nota de la portada ocupa todo el ancho */
+.site-header__logo img {
+	display: block;
+	width: 48px;
+	height: auto;
+}
+
+@media (min-width: 782px) {
+	.site-header__logo img {
+		width: 64px;
+	}
+}
+
+.site-header__acciones {
+	gap: var(--wp--preset--spacing--20);
+}
+
+/* Menú: subrayado blanco al pasar el cursor y en la sección actual */
+.site-header__menu .wp-block-navigation-item__content {
+	border-bottom: 3px solid transparent;
+	padding-block: 0.35em 0.2em;
+}
+
+.site-header__menu .wp-block-navigation-item__content:hover,
+.site-header__menu .is-seccion-actual > .wp-block-navigation-item__content {
+	border-bottom-color: var(--wp--preset--color--base);
+}
+
+/* Las 6 secciones solo caben en una línea desde 1080 px. Por debajo se usa
+   el botón de menú (WordPress lo cambia recién a los 600 px). */
+@media (min-width: 600px) and (max-width: 1079px) {
+	.site-header__menu .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.site-header__menu .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+/* Menú móvil a pantalla completa: enlaces grandes y fáciles de tocar */
+.site-header__menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-top: var(--wp--preset--spacing--50);
+	gap: var(--wp--preset--spacing--30);
+}
+
+.site-header__menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	font-size: 1.5rem;
+}
+
+/* Buscador: solo el ícono sobre la barra roja; el campo se abre al tocarlo */
+.site-header__buscar .wp-block-search__inside-wrapper {
+	border: 0;
+	padding: 0;
+}
+
+.site-header__buscar .wp-block-search__button {
+	background: transparent;
+	color: var(--wp--preset--color--base);
+	margin: 0;
+	padding: 0.4rem;
+}
+
+.site-header__buscar .wp-block-search__button svg {
+	fill: currentColor;
+	height: 26px;
+	width: 26px;
+}
+
+.site-header__buscar .wp-block-search__input {
+	background: var(--wp--preset--color--base);
+	border: 0;
+	border-radius: 6px;
+	color: var(--wp--preset--color--contrast);
+	padding: 0.45rem 0.75rem;
+}
+
+/* ------------------------------------------------------------------
+   Títulos de sección y tarjetas de notas
+   ------------------------------------------------------------------ */
+.seccion-titulo {
+	border-bottom: 3px solid var(--wp--preset--color--primary);
+	font-size: var(--wp--preset--font-size--large);
+	letter-spacing: 0.03em;
+	margin: 0;
+	padding-bottom: var(--wp--preset--spacing--10);
+	text-transform: uppercase;
+}
+
+h1.seccion-titulo {
+	font-size: var(--wp--preset--font-size--x-large);
+}
+
+.seccion-titulo a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.seccion-titulo a:hover {
+	color: var(--wp--preset--color--primary);
+}
+
+/* Títulos de notas enlazados: sin subrayado; el color cambia al pasar el cursor */
+.wp-block-post-title a {
+	text-decoration: none;
+}
+
+/* Categoría y etiquetas. El color va en theme.json (core/post-terms) para que
+   los estilos de sección, como "Sección oscura", puedan cambiarlo. */
+.wp-block-post-terms a {
+	text-decoration: none;
+}
+
+/* Tarjeta de nota en las grillas */
 .news-grid .wp-block-post {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wp--preset--spacing--10);
+}
+
+.news-grid .wp-block-post-featured-image {
+	margin-bottom: var(--wp--preset--spacing--10);
 }
 
 .news-grid .wp-block-post-title {
@@ -26,30 +156,226 @@
 	margin: 0;
 }
 
-.news-grid .wp-block-post-title a {
-	text-decoration: none;
+/* Secciones (categoría, tema): en la primera página, la nota más reciente va
+   en grande, con la foto a la izquierda y el texto a la derecha */
+@media (min-width: 782px) {
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child {
+		align-content: center;
+		column-gap: var(--wp--preset--spacing--50);
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		grid-template-rows: 1fr auto auto auto 1fr;
+		margin-bottom: var(--wp--preset--spacing--30);
+	}
+
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child > .wp-block-post-featured-image {
+		grid-column: 1;
+		grid-row: 1 / -1;
+		margin: 0;
+	}
+
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child > :not(.wp-block-post-featured-image) {
+		grid-column: 2;
+	}
+
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child > .wp-block-post-terms { grid-row: 2; }
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child > .wp-block-post-title { grid-row: 3; font-size: var(--wp--preset--font-size--xx-large); }
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child > .wp-block-post-date { grid-row: 4; }
 }
 
-body.home:not(.paged) .news-grid > .wp-block-post:first-child {
-	grid-column: 1 / -1;
-}
-
-body.home:not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-title {
-	font-size: var(--wp--preset--font-size--xx-large);
-}
-
-/* Etiqueta de categoría. El color va en theme.json (core/post-terms) para que
-   los estilos de sección, como "Sección oscura", puedan cambiarlo. */
-.wp-block-post-terms a {
-	text-decoration: none;
-}
-
-/* Metadatos del artículo */
+/* Metadatos de la nota (autor y fecha) */
 .post-meta {
 	gap: var(--wp--preset--spacing--20);
 }
 
-/* Espacio reservado para anuncios: evita saltos de diseño (CLS) */
+/* ------------------------------------------------------------------
+   Portada
+   ------------------------------------------------------------------ */
+.portada {
+	padding-block-start: var(--wp--preset--spacing--40);
+}
+
+.portada-principal {
+	gap: var(--wp--preset--spacing--50);
+}
+
+.portada-principal__destacada .wp-block-post {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20);
+}
+
+.portada-principal__destacada .wp-block-post-title {
+	line-height: 1.05;
+	margin: 0;
+}
+
+.portada-principal__secundarias {
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+/* Columna "Lo último" */
+.lo-ultimo {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+}
+
+.lo-ultimo .wp-block-post-template {
+	margin: 0;
+}
+
+.lo-ultimo .wp-block-post {
+	border-top: 1px solid var(--wp--preset--color--line);
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin: 0;
+	padding-block: var(--wp--preset--spacing--20);
+}
+
+.lo-ultimo .wp-block-post:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.lo-ultimo .wp-block-post-title {
+	font-size: 1.1875rem;
+	line-height: 1.15;
+	margin: 0;
+}
+
+/* Bloques de sección */
+.seccion-portada {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+.seccion-portada__cabecera {
+	border-bottom: 3px solid var(--wp--preset--color--primary);
+	margin-bottom: var(--wp--preset--spacing--40);
+	padding-bottom: var(--wp--preset--spacing--10);
+}
+
+.seccion-portada__cabecera .seccion-titulo {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.seccion-portada__ver-todo {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	margin: 0;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.seccion-portada__ver-todo a {
+	text-decoration: none;
+}
+
+/* Dentro de una sección la etiqueta de categoría repite el título de arriba */
+.seccion-portada .wp-block-post-terms {
+	display: none;
+}
+
+/* ------------------------------------------------------------------
+   Secciones, temas, búsqueda y 404
+   ------------------------------------------------------------------ */
+.archivo {
+	padding-block-start: var(--wp--preset--spacing--40);
+}
+
+.archivo .seccion-titulo + * {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.archivo__antetitulo {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	margin-bottom: 0;
+	text-transform: uppercase;
+}
+
+.archivo__antetitulo + .seccion-titulo {
+	margin-block-start: 0.25rem;
+}
+
+/* El buscador queda alineado a la izquierda con el título (el diseño
+   "constrained" de WordPress centra los bloques con !important) */
+.archivo .archivo__buscar {
+	margin-left: 0 !important;
+	max-width: 680px;
+}
+
+.archivo--404 > .seccion-titulo {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+/* ------------------------------------------------------------------
+   Nota
+   ------------------------------------------------------------------ */
+.nota {
+	padding-block-start: var(--wp--preset--spacing--40);
+}
+
+.nota__cabecera .wp-block-post-title {
+	margin-block: var(--wp--preset--spacing--10) 0;
+}
+
+.nota__pie {
+	border-top: 1px solid var(--wp--preset--color--line);
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30);
+	margin-block-start: var(--wp--preset--spacing--50);
+	padding-block-start: var(--wp--preset--spacing--30);
+}
+
+/* Botones de compartir: enlaces normales, sin código de terceros */
+.compartir {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.compartir__titulo {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	margin-right: 0.25rem;
+	text-transform: uppercase;
+}
+
+.compartir__enlace {
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 999px;
+	color: var(--wp--preset--color--contrast);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	padding: 0.45em 0.95em;
+	text-decoration: none;
+}
+
+.compartir__enlace:hover,
+.compartir__enlace:focus-visible {
+	border-color: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--primary);
+}
+
+.relacionadas {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+.relacionadas .seccion-titulo {
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+/* Espacio reservado para anuncios (aún sin red de anuncios): evita saltos (CLS) */
 .ad-slot {
 	display: flex;
 	justify-content: center;
@@ -57,16 +383,55 @@ body.home:not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-tit
 	margin-block: var(--wp--preset--spacing--40);
 }
 
-/* Pie de página */
+/* ------------------------------------------------------------------
+   Pie de página
+   ------------------------------------------------------------------ */
 .site-footer {
 	background: var(--wp--preset--color--contrast);
 	color: var(--wp--preset--color--base);
-	padding-block: var(--wp--preset--spacing--50);
 	margin-top: var(--wp--preset--spacing--60);
+	padding-block: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
 }
 
 .site-footer a {
 	color: inherit;
+	text-decoration: none;
+}
+
+.site-footer a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.site-footer__columnas {
+	gap: var(--wp--preset--spacing--50);
+}
+
+.site-footer .wp-block-site-logo img {
+	border-radius: 6px;
+}
+
+.site-footer__titulo {
+	color: var(--wp--preset--color--base);
+	font-size: var(--wp--preset--font-size--medium);
+	letter-spacing: 0.04em;
+	margin: 0 0 var(--wp--preset--spacing--20);
+	text-transform: uppercase;
+}
+
+.site-footer__lista {
+	display: grid;
+	gap: 0.4rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.site-footer__legal {
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--base) 18%, transparent);
+	margin-top: var(--wp--preset--spacing--50);
+	opacity: 0.85;
+	padding-top: var(--wp--preset--spacing--30);
 }
 
 /* ------------------------------------------------------------------
@@ -210,4 +575,51 @@ body.home:not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-tit
 .wp-block-post-terms.is-style-etiqueta a:hover {
 	background: var(--wp--preset--color--accent);
 	color: var(--wp--preset--color--base);
+}
+
+/* ------------------------------------------------------------------
+   Teléfonos: tarjetas compactas (foto chica a la izquierda, título a la
+   derecha) para que la portada y las secciones no sean interminables.
+   La nota principal de la portada y la primera de cada sección siguen
+   en grande.
+   ------------------------------------------------------------------ */
+@media (max-width: 599px) {
+	.news-grid > .wp-block-post {
+		align-content: start;
+		column-gap: var(--wp--preset--spacing--20);
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+	}
+
+	.news-grid > .wp-block-post > .wp-block-post-featured-image {
+		grid-column: 1;
+		grid-row: 1 / -1;
+		margin: 0;
+	}
+
+	.news-grid > .wp-block-post > :not(.wp-block-post-featured-image) {
+		grid-column: 2;
+	}
+
+	.news-grid .wp-block-post-title {
+		font-size: 1.125rem;
+		line-height: 1.15;
+	}
+
+	/* La primera nota de una sección o tema se mantiene grande */
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child {
+		display: flex;
+		flex-direction: column;
+	}
+
+	:is(body.category, body.tag):not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-title {
+		font-size: var(--wp--preset--font-size--x-large);
+	}
+}
+
+/* En la página de una sección, la etiqueta de categoría de cada tarjeta
+   confunde ("Deportes Bolivia" dentro de Fútbol Nacional): se oculta */
+body.category .news-grid .wp-block-post-terms {
+	display: none;
 }

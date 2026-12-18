@@ -1,8 +1,51 @@
 <!-- wp:group {"className":"site-footer","layout":{"type":"constrained","contentSize":"1200px"}} -->
 <div class="wp-block-group site-footer">
-	<!-- wp:site-title {"level":0} /-->
-	<!-- wp:paragraph -->
-	<p><a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/politica-de-privacidad/">Política de privacidad</a> · <a href="/contacto/">Contacto</a></p>
+	<!-- wp:columns {"className":"site-footer__columnas"} -->
+	<div class="wp-block-columns site-footer__columnas">
+		<!-- wp:column {"width":"40%"} -->
+		<div class="wp-block-column" style="flex-basis:40%">
+			<!-- wp:site-logo {"width":72} /-->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"className":"site-footer__titulo"} -->
+			<h2 class="wp-block-heading site-footer__titulo">Secciones</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:list {"className":"site-footer__lista"} -->
+			<ul class="wp-block-list site-footer__lista">
+				<!-- wp:list-item --><li><a href="/category/deportes-bolivia/">Deportes Bolivia</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/category/futbol-nacional/">Fútbol Nacional</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/category/seleccion-bolivia/">Selección</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/category/futbol-mundial/">Fútbol Mundial</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/category/multideportivo/">Multideportivo</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/category/mundial-2026/">Mundial 2026</a></li><!-- /wp:list-item -->
+			</ul>
+			<!-- /wp:list -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"className":"site-footer__titulo"} -->
+			<h2 class="wp-block-heading site-footer__titulo">El sitio</h2>
+			<!-- /wp:heading -->
+
+			<!-- wp:list {"className":"site-footer__lista"} -->
+			<ul class="wp-block-list site-footer__lista">
+				<!-- wp:list-item --><li><a href="/sobre-nosotros/">Sobre nosotros</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/privacy-policy/">Política de privacidad</a></li><!-- /wp:list-item -->
+			</ul>
+			<!-- /wp:list -->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+
+	<!-- wp:paragraph {"className":"site-footer__legal","fontSize":"small"} -->
+	<p class="site-footer__legal has-small-font-size">© [futbolbo_anio] El Líder de los Deportes. Todos los derechos reservados.</p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

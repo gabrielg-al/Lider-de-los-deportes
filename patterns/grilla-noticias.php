@@ -12,7 +12,7 @@
 ?>
 <!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
 <div class="wp-block-query">
-	<!-- wp:post-template {"className":"news-grid","layout":{"type":"grid","minimumColumnWidth":"18rem"}} -->
+	<!-- wp:post-template {"className":"news-grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
 		<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9"} /-->
 		<!-- wp:post-terms {"term":"category"} /-->
 		<!-- wp:post-title {"isLink":true,"level":2} /-->

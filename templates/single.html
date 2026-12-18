@@ -1,20 +1,53 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group">
-	<!-- wp:post-terms {"term":"category"} /-->
-	<!-- wp:post-title {"level":1} /-->
+<!-- wp:group {"tagName":"main","className":"nota","layout":{"type":"constrained"}} -->
+<main class="wp-block-group nota">
+	<!-- wp:group {"tagName":"header","className":"nota__cabecera","layout":{"type":"constrained"}} -->
+	<header class="wp-block-group nota__cabecera">
+		<!-- wp:post-terms {"term":"category"} /-->
 
-	<!-- wp:group {"className":"post-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-	<div class="wp-block-group post-meta">
-		<!-- wp:post-author-name /-->
-		<!-- wp:post-date /-->
-	</div>
+		<!-- wp:post-title {"level":1} /-->
+
+		<!-- wp:group {"className":"post-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+		<div class="wp-block-group post-meta">
+			<!-- wp:post-author-name /-->
+			<!-- wp:post-date /-->
+		</div>
+		<!-- /wp:group -->
+	</header>
 	<!-- /wp:group -->
 
-	<!-- wp:post-featured-image {"aspectRatio":"16/9","align":"wide"} /-->
+	<!-- wp:post-featured-image {"aspectRatio":"16/9","align":"wide","sizeSlug":"large"} /-->
+
 	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
-	<!-- wp:post-terms {"term":"post_tag","prefix":"Temas: "} /-->
+
+	<!-- wp:group {"tagName":"footer","className":"nota__pie","layout":{"type":"constrained"}} -->
+	<footer class="wp-block-group nota__pie">
+		<!-- wp:post-terms {"term":"post_tag","prefix":"Temas: "} /-->
+
+		<!-- wp:shortcode -->
+		[futbolbo_compartir]
+		<!-- /wp:shortcode -->
+	</footer>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"section","align":"wide","className":"relacionadas","layout":{"type":"default"}} -->
+	<section class="wp-block-group alignwide relacionadas">
+		<!-- wp:heading {"className":"seccion-titulo"} -->
+		<h2 class="wp-block-heading seccion-titulo">[futbolbo_relacionadas_titulo]</h2>
+		<!-- /wp:heading -->
+
+		<!-- wp:query {"queryId":30,"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"futbolboRelacionadas":true}} -->
+		<div class="wp-block-query">
+			<!-- wp:post-template {"className":"news-grid","layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"14rem"}} -->
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"medium_large"} /-->
+				<!-- wp:post-title {"isLink":true,"level":3} /-->
+				<!-- wp:post-date /-->
+			<!-- /wp:post-template -->
+		</div>
+		<!-- /wp:query -->
+	</section>
+	<!-- /wp:group -->
 </main>
 <!-- /wp:group -->
 

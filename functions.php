@@ -9,8 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require get_theme_file_path( 'inc/plantillas.php' );
+
 /**
- * Carga el CSS del tema en el sitio y en el editor.
+ * Carga el CSS del tema en el sitio y en el editor. La versión es la fecha del
+ * archivo, así los navegadores descargan el CSS nuevo apenas cambia.
  */
 add_action(
 	'wp_enqueue_scripts',
@@ -19,7 +22,7 @@ add_action(
 			'futbolbo-main',
 			get_theme_file_uri( 'assets/css/main.css' ),
 			array(),
-			wp_get_theme()->get( 'Version' )
+			(string) filemtime( get_theme_file_path( 'assets/css/main.css' ) )
 		);
 	}
 );

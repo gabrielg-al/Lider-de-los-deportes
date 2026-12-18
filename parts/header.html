@@ -1,9 +1,23 @@
 <!-- wp:group {"className":"site-header","layout":{"type":"constrained","contentSize":"1200px"}} -->
 <div class="wp-block-group site-header">
-	<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-	<div class="wp-block-group">
-		<!-- wp:site-logo {"width":56,"className":"site-header__logo"} /-->
-		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"primary","overlayTextColor":"base"} /-->
+	<!-- wp:group {"className":"site-header__barra","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+	<div class="wp-block-group site-header__barra">
+		<!-- wp:site-logo {"width":64,"className":"site-header__logo"} /-->
+
+		<!-- wp:group {"className":"site-header__acciones","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
+		<div class="wp-block-group site-header__acciones">
+			<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"primary","overlayTextColor":"base","className":"site-header__menu","layout":{"type":"flex","justifyContent":"right"}} -->
+				<!-- wp:navigation-link {"label":"Deportes Bolivia","url":"/category/deportes-bolivia/","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Fútbol Nacional","url":"/category/futbol-nacional/","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Selección","url":"/category/seleccion-bolivia/","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Fútbol Mundial","url":"/category/futbol-mundial/","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Multideportivo","url":"/category/multideportivo/","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Mundial 2026","url":"/category/mundial-2026/","kind":"custom","isTopLevelLink":true} /-->
+			<!-- /wp:navigation -->
+
+			<!-- wp:search {"label":"Buscar","showLabel":false,"placeholder":"Buscar noticias…","buttonText":"Buscar","buttonPosition":"button-only","buttonUseIcon":true,"isSearchFieldHidden":true,"className":"site-header__buscar"} /-->
+		</div>
+		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 </div>

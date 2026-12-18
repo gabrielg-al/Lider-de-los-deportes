@@ -1,9 +1,11 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained","contentSize":"1200px"}} -->
-<main class="wp-block-group">
-	<!-- wp:query-title {"type":"search"} /-->
-	<!-- wp:search {"label":"Buscar","showLabel":false,"placeholder":"Buscar noticias…","buttonText":"Buscar"} /-->
+<!-- wp:group {"tagName":"main","className":"archivo archivo--busqueda","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<main class="wp-block-group archivo archivo--busqueda">
+	<!-- wp:query-title {"type":"search","className":"seccion-titulo"} /-->
+
+	<!-- wp:search {"label":"Buscar","showLabel":false,"placeholder":"Buscar noticias…","buttonText":"Buscar","className":"archivo__buscar"} /-->
+
 	<!-- wp:pattern {"slug":"futbolbo/grilla-noticias"} /-->
 </main>
 <!-- /wp:group -->

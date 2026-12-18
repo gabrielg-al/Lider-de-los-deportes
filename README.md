@@ -8,11 +8,17 @@ Tema de bloques para **El Líder de los Deportes** (liderdelosdeportes.com). Sin
 futbolbo/
 ├── style.css               Cabecera del tema (nombre, versión, requisitos)
 ├── theme.json              Colores, tipografías, espaciados y estilos globales
-├── functions.php           Carga de CSS y categoría de patterns
-├── assets/css/main.css     CSS que theme.json no cubre (grilla, cabecera, anuncios)
-├── parts/                  Partes reutilizables: header.html, footer.html
-├── templates/              Plantillas: home, single, archive, search, page, 404, index
-└── patterns/               Bloques prearmados (grilla de noticias)
+├── functions.php           Carga de CSS, estilos de bloque, insertados que fallan
+├── inc/plantillas.php      Categoría principal, consultas por sección, relacionadas,
+│                           menú activo y shortcodes (compartir, año)
+├── DESIGN.md               Reglas de diseño: qué hay en theme.json y por qué
+├── assets/css/main.css     CSS que theme.json no cubre
+├── assets/fonts/           Oswald y Source Sans 3 (con sus licencias)
+├── parts/                  header.html (logo, menú, buscador), footer.html
+├── templates/              front-page, home, single, category, tag, archive,
+│                           search, page, 404, index
+├── patterns/               portada-principal, secciones-portada, grilla-noticias
+└── styles/sections/        Estilos de bloque: tarjeta, superficie, seccion-oscura
 ```
 
 ## Desarrollo local con WordPress Studio

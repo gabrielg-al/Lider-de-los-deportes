@@ -104,3 +104,30 @@ Alojadas en `assets/fonts/` (SIL OFL 1.1), solo con el subconjunto latino. En to
 - **Citas:** borde rojo a la izquierda, texto en cursiva y autor en gris.
 - **Código:** fondo de superficie, y el texto se ajusta para que nunca ensanche la página en un teléfono.
 - **Insertados que WordPress no puede mostrar** se convierten en un enlace "Ver en YouTube / Ver el video en Facebook…" (filtro `render_block_core/embed` en `functions.php`). Los videos de Facebook no se pueden insertar en WordPress desde 2020.
+
+## Páginas y plantillas
+
+| Página | Plantilla | Qué muestra |
+|---|---|---|
+| Portada | `front-page.html` | Nota principal, 3 secundarias y la columna "Lo último" (6 notas). Debajo, las secciones Fútbol Nacional, Selección y Fútbol Mundial con 4 notas cada una, y Multideportivo con 3. |
+| Portada, página 2 en adelante | `home.html` | "Todas las noticias" en grilla |
+| Sección | `category.html` | La primera nota en grande (foto a la izquierda y texto a la derecha) y debajo una grilla de 3 columnas |
+| Tema (etiqueta) | `tag.html` | Lo mismo que la sección, con el antetítulo "Tema" |
+| Nota | `single.html` | Categoría principal, título, autor y fecha, foto 16:9, texto, temas, botones para compartir (WhatsApp, Facebook y X) y 4 notas de la misma sección |
+| Autor y fechas | `archive.html` | Título con prefijo ("Autor: …") y grilla |
+| Búsqueda | `search.html` | Buscador y resultados |
+| Error 404 | `404.html` | Mensaje, buscador y las 4 últimas notas |
+| Página | `page.html` | Título y contenido |
+
+Reglas:
+
+- **La etiqueta de categoría es la categoría principal:** la misma que aparece en la URL, que Rank Math elige. Las tarjetas muestran solo esa (`inc/plantillas.php`). Si la nota solo está en "Uncategorized", no se muestra ninguna.
+- **En la portada ninguna nota se repite.** Cada sección se salta las notas ya mostradas más arriba, incluso cuando una nota está en varias categorías.
+- **Las secciones de la portada se eligieron por cuánto publican.** Para cambiarlas, edita la lista de `patterns/secciones-portada.php`.
+- **El menú está escrito en `parts/header.html`, con enlaces relativos (`/category/…/`),** así que viaja con el tema y no hay que recrearlo en el sitio en vivo. El botón de menú se usa hasta los 1079 px, porque las 6 secciones solo caben en una línea desde 1080 px.
+- **Las consultas buscan las categorías por slug (`futbolboCategoria`), no por ID.** Los ID cambian entre el sitio local y el sitio en vivo.
+- **En teléfonos (menos de 600 px) las tarjetas son compactas:** foto chica a la izquierda y título a la derecha. Solo la nota principal y la primera de cada sección van en grande.
+- **En las páginas de sección se ocultan las etiquetas de categoría de las tarjetas,** porque repetían o contradecían el título de la sección.
+- **No hay bajada debajo del título.** Hoy los extractos de las notas son créditos de foto ("ARCHIVO", "LA VERDE FBF"). Se puede agregar cuando los extractos sean resúmenes de una oración.
+- **No se muestran las descripciones de categoría.** Hoy son notas internas ("contenido secundario", "alto tráfico de búsqueda"); se pueden mostrar cuando se reescriban.
+- **No hay comentarios.** En 8 meses el sitio recibió 12, todos sin aprobar.

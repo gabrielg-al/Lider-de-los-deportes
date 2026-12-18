@@ -1,16 +1,35 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group">
-	<!-- wp:heading {"level":1} -->
-	<h1 class="wp-block-heading">Página no encontrada</h1>
+<!-- wp:group {"tagName":"main","className":"archivo archivo--404","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<main class="wp-block-group archivo archivo--404">
+	<!-- wp:group {"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group">
+		<!-- wp:heading {"level":1} -->
+		<h1 class="wp-block-heading">Página no encontrada</h1>
+		<!-- /wp:heading -->
+
+		<!-- wp:paragraph -->
+		<p>La nota que buscas no existe o cambió de dirección. Prueba con el buscador o mira las últimas noticias.</p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:search {"label":"Buscar","showLabel":false,"placeholder":"Buscar noticias…","buttonText":"Buscar","className":"archivo__buscar"} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:heading {"className":"seccion-titulo"} -->
+	<h2 class="wp-block-heading seccion-titulo">Últimas noticias</h2>
 	<!-- /wp:heading -->
 
-	<!-- wp:paragraph -->
-	<p>La nota que buscas no existe o cambió de dirección. Prueba con el buscador:</p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:search {"label":"Buscar","showLabel":false,"placeholder":"Buscar noticias…","buttonText":"Buscar"} /-->
+	<!-- wp:query {"queryId":40,"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false}} -->
+	<div class="wp-block-query">
+		<!-- wp:post-template {"className":"news-grid","layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"14rem"}} -->
+			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"medium_large"} /-->
+			<!-- wp:post-terms {"term":"category"} /-->
+			<!-- wp:post-title {"isLink":true,"level":3} /-->
+			<!-- wp:post-date /-->
+		<!-- /wp:post-template -->
+	</div>
+	<!-- /wp:query -->
 </main>
 <!-- /wp:group -->
 
