@@ -186,96 +186,135 @@ add_filter(
 );
 
 /**
- * [futbolbo_compartir]: enlaces para compartir la nota en WhatsApp, Facebook y X.
- * Son enlaces normales, sin JavaScript ni código de terceros.
+ * Enlaces para compartir la nota en WhatsApp, Facebook y X. Son enlaces
+ * normales, sin JavaScript ni código de terceros.
+ *
+ * @return string HTML, o vacío fuera de una nota.
  */
-add_shortcode(
-	'futbolbo_compartir',
-	function () {
-		if ( ! is_singular() ) {
-			return '';
-		}
-		$id     = get_queried_object_id();
-		$url    = rawurlencode( get_permalink( $id ) );
-		$titulo = rawurlencode( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) );
-		$redes  = array(
-			'whatsapp' => array( 'WhatsApp', "https://wa.me/?text={$titulo}%20{$url}" ),
-			'facebook' => array( 'Facebook', "https://www.facebook.com/sharer/sharer.php?u={$url}" ),
-			'x'        => array( 'X', "https://x.com/intent/post?text={$titulo}&url={$url}" ),
+function futbolbo_html_compartir() {
+	if ( ! is_singular() ) {
+		return '';
+	}
+	$id     = get_queried_object_id();
+	$url    = rawurlencode( get_permalink( $id ) );
+	$titulo = rawurlencode( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) );
+	$redes  = array(
+		'whatsapp' => array( 'WhatsApp', "https://wa.me/?text={$titulo}%20{$url}" ),
+		'facebook' => array( 'Facebook', "https://www.facebook.com/sharer/sharer.php?u={$url}" ),
+		'x'        => array( 'X', "https://x.com/intent/post?text={$titulo}&url={$url}" ),
+	);
+
+	$enlaces = '';
+	foreach ( $redes as $clave => list( $nombre, $destino ) ) {
+		$enlaces .= sprintf(
+			'<a class="compartir__enlace compartir__enlace--%1$s" href="%2$s" target="_blank" rel="noopener nofollow">%3$s<span class="screen-reader-text"> %4$s</span></a>',
+			esc_attr( $clave ),
+			esc_url( $destino ),
+			esc_html( $nombre ),
+			esc_html__( '(se abre en una pestaña nueva)', 'futbolbo' )
 		);
-
-		$enlaces = '';
-		foreach ( $redes as $clave => list( $nombre, $destino ) ) {
-			$enlaces .= sprintf(
-				'<a class="compartir__enlace compartir__enlace--%1$s" href="%2$s" target="_blank" rel="noopener nofollow">%3$s<span class="screen-reader-text"> %4$s</span></a>',
-				esc_attr( $clave ),
-				esc_url( $destino ),
-				esc_html( $nombre ),
-				esc_html__( '(se abre en una pestaña nueva)', 'futbolbo' )
-			);
-		}
-
-		return '<div class="compartir"><span class="compartir__titulo">' . esc_html__( 'Compartir', 'futbolbo' ) . '</span>' . $enlaces . '</div>';
 	}
-);
+
+	return '<div class="compartir"><span class="compartir__titulo">' . esc_html__( 'Compartir', 'futbolbo' ) . '</span>' . $enlaces . '</div>';
+}
 
 /**
- * [futbolbo_relacionadas_titulo]: "Más de Fútbol Nacional", o "Más noticias"
- * si la nota no tiene categoría principal.
- */
-add_shortcode(
-	'futbolbo_relacionadas_titulo',
-	function () {
-		$principal = is_singular( 'post' ) ? futbolbo_categoria_principal( get_queried_object_id() ) : null;
-		/* translators: %s: nombre de la sección. */
-		return $principal ? esc_html( sprintf( __( 'Más de %s', 'futbolbo' ), $principal->name ) ) : esc_html__( 'Más noticias', 'futbolbo' );
-	}
-);
-
-/**
- * [futbolbo_migas]: ruta de navegación de la nota ("Inicio › Fútbol Nacional").
+ * Ruta de navegación de la nota ("Inicio › Fútbol Nacional").
  *
  * Usa las migas de Rank Math cuando están activadas (Rank Math → Ajustes
  * generales → Migas de pan), así el texto visible coincide con los datos
  * estructurados que lee Google. Si no lo están, muestra la misma ruta armada por
  * el tema, sin datos estructurados.
+ *
+ * @return string HTML, o vacío fuera de una nota.
  */
-add_shortcode(
-	'futbolbo_migas',
-	function () {
-		$abrir  = '<nav aria-label="' . esc_attr__( 'Ruta de navegación', 'futbolbo' ) . '" class="migas"><p>';
-		$cerrar = '</p></nav>';
+function futbolbo_html_migas() {
+	$abrir  = '<nav aria-label="' . esc_attr__( 'Ruta de navegación', 'futbolbo' ) . '" class="migas"><p>';
+	$cerrar = '</p></nav>';
 
-		if ( function_exists( 'rank_math_get_breadcrumbs' ) ) {
-			$migas = rank_math_get_breadcrumbs(
-				array(
-					'wrap_before' => $abrir,
-					'wrap_after'  => $cerrar,
-				)
-			);
-			if ( '' !== trim( wp_strip_all_tags( $migas ) ) ) {
-				return $migas;
-			}
+	if ( function_exists( 'rank_math_get_breadcrumbs' ) ) {
+		$migas = rank_math_get_breadcrumbs(
+			array(
+				'wrap_before' => $abrir,
+				'wrap_after'  => $cerrar,
+			)
+		);
+		if ( '' !== trim( wp_strip_all_tags( $migas ) ) ) {
+			return $migas;
 		}
-
-		if ( ! is_singular( 'post' ) ) {
-			return '';
-		}
-		$principal = futbolbo_categoria_principal( get_queried_object_id() );
-		$html      = sprintf( '<a href="%s">%s</a>', esc_url( home_url( '/' ) ), esc_html__( 'Inicio', 'futbolbo' ) );
-		if ( $principal ) {
-			$html .= '<span class="separator"> › </span>' . sprintf( '<a href="%s">%s</a>', esc_url( get_term_link( $principal ) ), esc_html( $principal->name ) );
-		}
-		return $abrir . $html . $cerrar;
 	}
+
+	if ( ! is_singular( 'post' ) ) {
+		return '';
+	}
+	$principal = futbolbo_categoria_principal( get_queried_object_id() );
+	$html      = sprintf( '<a href="%s">%s</a>', esc_url( home_url( '/' ) ), esc_html__( 'Inicio', 'futbolbo' ) );
+	if ( $principal ) {
+		$html .= '<span class="separator"> › </span>' . sprintf( '<a href="%s">%s</a>', esc_url( get_term_link( $principal ) ), esc_html( $principal->name ) );
+	}
+	return $abrir . $html . $cerrar;
+}
+
+/**
+ * Bloques que el tema completa al mostrarse. En las plantillas son grupos
+ * vacíos con una clase propia (y un nombre en la vista de lista del editor):
+ *
+ * - "futbolbo-compartir" → botones para compartir.
+ * - "futbolbo-migas"     → ruta de navegación.
+ *
+ * Se usa esto y no shortcodes porque los shortcodes son terreno de plugins: si
+ * alguien los pegara en una nota, dejarían de funcionar al cambiar de tema.
+ */
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		$clases = ' ' . ( $block['attrs']['className'] ?? '' ) . ' ';
+		if ( str_contains( $clases, ' futbolbo-compartir ' ) ) {
+			return futbolbo_html_compartir();
+		}
+		if ( str_contains( $clases, ' futbolbo-migas ' ) ) {
+			return futbolbo_html_migas();
+		}
+		return $html;
+	},
+	10,
+	2
 );
 
 /**
- * [futbolbo_anio]: año actual, para el pie de página.
+ * Datos del tema para conectar a bloques de texto (Block Bindings): el editor
+ * muestra el valor real y la plantilla queda editable.
+ *
+ * - "anio"                → año actual.
+ * - "legal"               → "© 2026 El Líder de los Deportes. Todos los derechos reservados."
+ * - "relacionadas-titulo" → "Más de Fútbol Nacional", o "Más noticias" si la nota
+ *                           no tiene categoría principal.
  */
-add_shortcode(
-	'futbolbo_anio',
+add_action(
+	'init',
 	function () {
-		return esc_html( wp_date( 'Y' ) );
+		if ( ! function_exists( 'register_block_bindings_source' ) ) {
+			return;
+		}
+		register_block_bindings_source(
+			'futbolbo/datos',
+			array(
+				'label'              => __( 'FutbolBO', 'futbolbo' ),
+				'get_value_callback' => function ( $args ) {
+					switch ( $args['clave'] ?? '' ) {
+						case 'anio':
+							return esc_html( wp_date( 'Y' ) );
+						case 'legal':
+							/* translators: %s: año actual. */
+							return esc_html( sprintf( __( '© %s El Líder de los Deportes. Todos los derechos reservados.', 'futbolbo' ), wp_date( 'Y' ) ) );
+						case 'relacionadas-titulo':
+							$principal = is_singular( 'post' ) ? futbolbo_categoria_principal( get_queried_object_id() ) : null;
+							/* translators: %s: nombre de la sección. */
+							return $principal ? esc_html( sprintf( __( 'Más de %s', 'futbolbo' ), $principal->name ) ) : esc_html__( 'Más noticias', 'futbolbo' );
+					}
+					return null;
+				},
+			)
+		);
 	}
 );

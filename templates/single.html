@@ -4,9 +4,9 @@
 <main class="wp-block-group nota">
 	<!-- wp:group {"tagName":"header","className":"nota__cabecera","layout":{"type":"constrained"}} -->
 	<header class="wp-block-group nota__cabecera">
-		<!-- wp:shortcode -->
-		[futbolbo_migas]
-		<!-- /wp:shortcode -->
+		<!-- wp:group {"metadata":{"name":"Ruta de navegación (automática)"},"className":"futbolbo-migas","layout":{"type":"default"}} -->
+		<div class="wp-block-group futbolbo-migas"></div>
+		<!-- /wp:group -->
 
 		<!-- wp:post-title {"level":1} /-->
 
@@ -27,16 +27,16 @@
 	<footer class="wp-block-group nota__pie">
 		<!-- wp:post-terms {"term":"post_tag","prefix":"Temas: "} /-->
 
-		<!-- wp:shortcode -->
-		[futbolbo_compartir]
-		<!-- /wp:shortcode -->
+		<!-- wp:group {"metadata":{"name":"Compartir (automático)"},"className":"futbolbo-compartir","layout":{"type":"default"}} -->
+		<div class="wp-block-group futbolbo-compartir"></div>
+		<!-- /wp:group -->
 	</footer>
 	<!-- /wp:group -->
 
 	<!-- wp:group {"tagName":"section","align":"wide","className":"relacionadas","layout":{"type":"default"}} -->
 	<section class="wp-block-group alignwide relacionadas">
-		<!-- wp:heading {"className":"seccion-titulo"} -->
-		<h2 class="wp-block-heading seccion-titulo">[futbolbo_relacionadas_titulo]</h2>
+		<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"futbolbo/datos","args":{"clave":"relacionadas-titulo"}}}},"className":"seccion-titulo"} -->
+		<h2 class="wp-block-heading seccion-titulo">Más noticias</h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:query {"queryId":30,"query":{"perPage":4,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"futbolboRelacionadas":true}} -->

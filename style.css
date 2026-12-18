@@ -1,15 +1,16 @@
 /*
 Theme Name: FutbolBO
-Theme URI: https://tudominio.com
+Theme URI: https://liderdelosdeportes.com
 Author: Gabriel Gonzales
 Description: Tema de bloques ligero para un portal de noticias deportivas de Bolivia.
 Requires at least: 6.9
 Tested up to: 6.9
 Requires PHP: 8.1
-Version: 0.1.0
+Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: futbolbo
+Tags: news, blog, three-columns, custom-logo, editor-style, full-site-editing, block-patterns, block-styles, wide-blocks, translation-ready
 */
 
 /* Los estilos globales viven en theme.json. El CSS adicional está en assets/css/main.css. */
