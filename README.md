@@ -48,6 +48,18 @@ studio wp theme activate futbolbo
 
    Nunca subas la base de datos local al sitio en vivo: pisaría las notas publicadas después del export.
 
+## Fuentes
+
+Alojadas en el tema (`assets/fonts/`), sin llamadas a Google Fonts. Solo el subconjunto latino, que cubre el español (á é í ó ú ñ ü ¿ ¡).
+
+| Uso | Fuente | Archivo | Peso |
+|---|---|---|---|
+| Titulares, menú, nombre del sitio | Oswald 500–700 | `oswald-latin-500-700.woff2` | 21 KB |
+| Texto, etiquetas, botones | Source Sans 3 400–700 | `source-sans-3-latin-400-700.woff2` | 28 KB |
+| Cursiva del texto | Source Sans 3 Italic 400–700 | `source-sans-3-latin-italic-400-700.woff2` | 28 KB, solo se descarga en notas con cursiva |
+
+Ambas tienen licencia SIL Open Font License 1.1 (`OFL-Oswald.txt`, `OFL-SourceSans3.txt`), que permite incluirlas en el tema. Oswald no tiene cursiva.
+
 ## Reglas
 
 - **No anidar ni renombrar categorías.** La categoría forma parte de la URL de cada nota; cualquier cambio necesita una redirección 301 en Rank Math.
