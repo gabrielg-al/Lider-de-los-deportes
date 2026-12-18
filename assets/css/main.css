@@ -1,0 +1,66 @@
+/* Cabecera */
+.site-header {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--base);
+	padding-block: var(--wp--preset--spacing--20);
+}
+
+.site-header a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Grilla de noticias: la primera nota de la portada ocupa todo el ancho */
+.news-grid .wp-block-post {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--10);
+}
+
+.news-grid .wp-block-post-title {
+	font-size: var(--wp--preset--font-size--large);
+	margin: 0;
+}
+
+.news-grid .wp-block-post-title a {
+	text-decoration: none;
+}
+
+body.home:not(.paged) .news-grid > .wp-block-post:first-child {
+	grid-column: 1 / -1;
+}
+
+body.home:not(.paged) .news-grid > .wp-block-post:first-child .wp-block-post-title {
+	font-size: var(--wp--preset--font-size--xx-large);
+}
+
+/* Etiqueta de categoría */
+.wp-block-post-terms a {
+	color: var(--wp--preset--color--accent);
+	text-decoration: none;
+}
+
+/* Metadatos del artículo */
+.post-meta {
+	gap: var(--wp--preset--spacing--20);
+}
+
+/* Espacio reservado para anuncios: evita saltos de diseño (CLS) */
+.ad-slot {
+	display: flex;
+	justify-content: center;
+	min-height: 280px;
+	margin-block: var(--wp--preset--spacing--40);
+}
+
+/* Pie de página */
+.site-footer {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	padding-block: var(--wp--preset--spacing--50);
+	margin-top: var(--wp--preset--spacing--60);
+}
+
+.site-footer a {
+	color: inherit;
+}
