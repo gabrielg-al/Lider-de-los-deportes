@@ -61,16 +61,21 @@ add_action(
  * de dentro de cada nota no reciben el queryId de su consulta, así que el tema
  * lo lleva: entra al empezar una consulta y sale al terminarla.
  *
- * @param string     $accion   'ver', 'entrar' o 'salir'.
+ * @param string     $accion   'ver', 'entrar', 'salir' o 'siguiente' (avanza a la
+ *                             siguiente nota de la consulta actual).
  * @param array|null $consulta Atributos del bloque Consulta al entrar.
- * @return array|null Atributos de la consulta actual, o null fuera de una consulta.
+ * @return array|null Atributos de la consulta actual, con '_posicion' (1 para la
+ *                    primera nota), o null fuera de una consulta.
  */
 function futbolbo_consulta_actual( $accion = 'ver', $consulta = null ) {
 	static $pila = array();
 	if ( 'entrar' === $accion ) {
-		$pila[] = $consulta;
+		$consulta['_posicion'] = 0;
+		$pila[]                = $consulta;
 	} elseif ( 'salir' === $accion ) {
 		array_pop( $pila );
+	} elseif ( 'siguiente' === $accion && $pila ) {
+		++$pila[ array_key_last( $pila ) ]['_posicion'];
 	}
 	return $pila ? end( $pila ) : null;
 }
@@ -96,7 +101,7 @@ add_filter(
 add_filter(
 	'render_block_core/post-featured-image',
 	function ( $html, $block, $instance ) {
-		$consulta = futbolbo_consulta_actual();
+		$consulta = futbolbo_consulta_actual( 'siguiente' );
 		if ( null === $consulta || '' === $html ) {
 			return $html; // Foto de la nota abierta (single): WordPress ya la prioriza bien.
 		}
@@ -106,9 +111,13 @@ add_filter(
 
 		$principal = false;
 		if ( 11 === $query_id && is_front_page() && ! is_paged() ) {
-			// Nota principal de la portada (patterns/portada-principal.php).
-			$principal = true;
+			// Carrusel de la portada (patterns/portada-principal.php): solo la primera
+			// diapositiva se ve al cargar; las otras 4 esperan a que el lector deslice.
+			$principal = 1 === (int) $consulta['_posicion'];
 			$sizes     = '(min-width: 1240px) 790px, (min-width: 782px) 64vw, calc(100vw - 32px)';
+			if ( ! $principal ) {
+				$heredada = false;
+			}
 		} elseif ( ( is_category() || is_tag() ) && ! is_paged() && $post_id === (int) ( $GLOBALS['wp_query']->posts[0]->ID ?? 0 ) ) {
 			// Primera nota de una sección o tema: foto a la izquierda, 3/5 del ancho.
 			$principal = true;

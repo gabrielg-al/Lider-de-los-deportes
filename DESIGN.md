@@ -109,7 +109,7 @@ Alojadas en `assets/fonts/` (SIL OFL 1.1), solo con el subconjunto latino. En to
 
 | Página | Plantilla | Qué muestra |
 |---|---|---|
-| Portada | `front-page.html` | Nota principal, 3 secundarias y la columna "Lo último" (6 notas). Debajo, las secciones Fútbol Nacional, Selección y Fútbol Mundial con 4 notas cada una, y Multideportivo con 3. |
+| Portada | `front-page.html` | Carrusel con las 5 notas más recientes, 3 secundarias y la columna "Lo último" (notas 9 a 14). Debajo, las secciones Fútbol Nacional, Selección y Fútbol Mundial con 4 notas cada una, y Multideportivo con 3. |
 | Portada, página 2 en adelante | `home.html` | "Todas las noticias" en grilla |
 | Sección | `category.html` | La primera nota en grande (foto a la izquierda y texto a la derecha) y debajo una grilla de 3 columnas |
 | Tema (etiqueta) | `tag.html` | Lo mismo que la sección, con el antetítulo "Tema" |
@@ -124,7 +124,7 @@ Reglas:
 - **La etiqueta de categoría es la categoría principal:** la misma que aparece en la URL, que Rank Math elige. Las tarjetas muestran solo esa (`inc/plantillas.php`). Si la nota solo está en "Uncategorized", no se muestra ninguna.
 - **En la portada ninguna nota se repite.** Cada sección se salta las notas ya mostradas más arriba, incluso cuando una nota está en varias categorías.
 - **Las secciones de la portada se eligieron por cuánto publican.** Para cambiarlas, edita la lista de `patterns/secciones-portada.php`.
-- **El menú está escrito en `parts/header.html`, con enlaces relativos (`/category/…/`),** así que viaja con el tema y no hay que recrearlo en el sitio en vivo. El botón de menú se usa hasta los 1079 px, porque las 6 secciones solo caben en una línea desde 1080 px.
+- **El menú está escrito en `parts/header.html`, con enlaces relativos (`/category/…/`),** así que viaja con el tema y no hay que recrearlo en el sitio en vivo. El botón de menú se usa hasta los 1199 px: las 6 secciones y "Apóyanos" caben en una línea desde unos 1170 px, y se deja margen.
 - **Las consultas buscan las categorías por slug (`futbolboCategoria`), no por ID.** Los ID cambian entre el sitio local y el sitio en vivo.
 - **En teléfonos (menos de 600 px) las tarjetas son compactas:** foto chica a la izquierda y título a la derecha. Solo la nota principal y la primera de cada sección van en grande.
 - **En las páginas de sección se ocultan las etiquetas de categoría de las tarjetas,** porque repetían o contradecían el título de la sección.
@@ -165,3 +165,43 @@ Accesibilidad:
 - **Con "reducir movimiento" activado en el teléfono, no hay animaciones.**
 - **Los enlaces que no dicen adónde llevan tienen texto para lectores de pantalla.** Por ejemplo, "Ver todo" lleva el nombre de la sección y los botones de compartir avisan "se abre en una pestaña nueva".
 - **WordPress agrega el enlace "Saltar al contenido" y la etiqueta `lang="es"`.**
+
+## Carrusel de la portada (versión 1.1)
+
+- **Las 5 notas más recientes** (`patterns/portada-principal.php`, consulta 11, clase `carrusel`).
+- **Una fila con desplazamiento horizontal y anclajes (scroll-snap):** se puede deslizar aunque no cargue el JavaScript. `assets/js/carrusel.js` agrega las flechas, los puntos y las flechas del teclado.
+- **No gira solo.** Los carruseles automáticos son difíciles de leer y de usar con lector de pantalla.
+- **Solo la primera foto carga primero** (`fetchpriority="high"`). Las otras 4 cargan cuando el lector desliza.
+- **Botones de 44 px de alto,** y los puntos de 32 px de ancho, para que los 5 quepan en un teléfono de 360 px.
+
+## Espacios publicitarios (versión 1.1)
+
+Cada espacio es una parte de plantilla que empieza vacía. Se llena en **Apariencia → Editor → Patrones → Partes de plantilla** con una imagen del patrocinador y su enlace, o con el código de Google en un bloque HTML personalizado. La lógica está en `inc/anuncios.php`.
+
+| Espacio | Parte de plantilla | Dónde | Computadora | Teléfono |
+|---|---|---|---|---|
+| A | `anuncio-cabecera` | Debajo del menú, en todas las páginas | 728 × 90 | 320 × 100 |
+| B | `anuncio-entre-secciones` | Portada, entre Selección y Fútbol Mundial | 970 × 250 | 300 × 250 |
+| D | `anuncio-lo-ultimo` | Portada, debajo de "Lo último" | 300 × 250 | 300 × 250 |
+| E | `anuncio-nota` | Notas de 5 párrafos o más, después del 3.º | 300 × 250 | 300 × 250 |
+
+Reglas:
+
+- **Un espacio vacío no se muestra:** ni etiqueta ni hueco.
+- **Uno lleno lleva la etiqueta "Publicidad" y reserva su alto** (90 o 100 px para A y 250 px para el resto), así la página no salta.
+- **Las imágenes de los espacios cargan en diferido y con prioridad baja:** nunca le quitan la prioridad a la foto principal.
+- **Banner por pantalla:** con los estilos de imagen "Solo computadora" y "Solo teléfono", A y B pueden tener un banner para cada pantalla. La imagen oculta no se descarga.
+- **E lo agrega el tema solo, nadie lo inserta a mano.** No aparece en notas de 4 párrafos o menos, que hoy son 1 de cada 4.
+- **Los archivos se piden al doble del tamaño** (por ejemplo 1456 × 180 para A) y pesan como máximo 150 KB, o 200 KB para B.
+- **Nada de apuestas ni casinos:** la AJ no permite esa publicidad en Bolivia.
+- **Los enlaces de los patrocinadores llevan etiquetas de campaña,** por ejemplo `?utm_source=liderdelosdeportes&utm_medium=banner&utm_campaign=cabecera`.
+- **"Presentado por" (C) y los auspiciadores del pie (G) se dejaron fuera** de esta versión.
+
+## Apóyanos (versión 1.1)
+
+- **Página** `/apoyanos/`, creada con el diseño "Página: Apóyanos" (`patterns/pagina-apoyanos.php`). WordPress lo ofrece al crear una página nueva.
+  - Los textos de por qué apoyar y de en qué usamos tu aporte son los del sitio y vienen escritos. El titular, el banco y la aclaración son campos con una ayuda que solo se ve en el editor: nada inventado llega al sitio.
+  - **Debajo del QR (imagen con la clase `qr-apoyanos`) el tema agrega el botón "Descargar QR".** En el teléfono no se puede escanear la propia pantalla: se guarda la imagen y se sube desde la galería en la app del banco.
+  - **El titular se muestra completo** para que quien dona lo compare con el que le muestra su banco antes de pagar.
+- **El botón "Apóyanos" del menú y el banner "Apoya al Líder" (F) aparecen solo cuando la página está publicada.** El banner va al final de cada nota, después de los botones para compartir.
+

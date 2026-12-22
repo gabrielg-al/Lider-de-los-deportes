@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Portada: nota principal y lo último
+ * Title: Portada: carrusel y lo último
  * Slug: futbolbo/portada-principal
  * Categories: futbolbo
  * Inserter: no
- * Description: La nota más reciente en grande, las 3 siguientes debajo y la columna "Lo último" con las 6 posteriores.
+ * Description: Carrusel con las 5 notas más recientes, las 3 siguientes debajo y la columna "Lo último" con las 6 posteriores (notas 9 a 14).
  *
  * @package FutbolBO
  */
@@ -15,8 +15,8 @@ $siguientes = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_
 <div class="wp-block-columns portada-principal">
 	<!-- wp:column {"width":"66.66%"} -->
 	<div class="wp-block-column" style="flex-basis:66.66%">
-		<!-- wp:query {"queryId":11,"query":{"perPage":1,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"portada-principal__destacada"} -->
-		<div class="wp-block-query portada-principal__destacada">
+		<!-- wp:query {"queryId":11,"query":{"perPage":5,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"portada-principal__destacada carrusel"} -->
+		<div class="wp-block-query portada-principal__destacada carrusel">
 			<!-- wp:post-template -->
 				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"large"} /-->
 				<!-- wp:post-terms {"term":"category"} /-->
@@ -26,7 +26,7 @@ $siguientes = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_
 		</div>
 		<!-- /wp:query -->
 
-		<!-- wp:query {"queryId":12,"query":{"perPage":3,"pages":0,"offset":1,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"portada-principal__secundarias"} -->
+		<!-- wp:query {"queryId":12,"query":{"perPage":3,"pages":0,"offset":5,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"portada-principal__secundarias"} -->
 		<div class="wp-block-query portada-principal__secundarias">
 			<!-- wp:post-template {"className":"news-grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"12rem"}} -->
 				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"medium_large"} /-->
@@ -47,7 +47,7 @@ $siguientes = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_
 			<h2 class="wp-block-heading seccion-titulo"><?php esc_html_e( 'Lo último', 'futbolbo' ); ?></h2>
 			<!-- /wp:heading -->
 
-			<!-- wp:query {"queryId":13,"query":{"perPage":6,"pages":0,"offset":4,"postType":"post","order":"desc","orderBy":"date","inherit":false}} -->
+			<!-- wp:query {"queryId":13,"query":{"perPage":6,"pages":0,"offset":8,"postType":"post","order":"desc","orderBy":"date","inherit":false}} -->
 			<div class="wp-block-query">
 				<!-- wp:post-template -->
 					<!-- wp:post-terms {"term":"category"} /-->
@@ -66,6 +66,8 @@ $siguientes = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_
 			<!-- /wp:buttons -->
 		</aside>
 		<!-- /wp:group -->
+
+		<!-- wp:template-part {"slug":"anuncio-lo-ultimo","area":"uncategorized"} /-->
 	</div>
 	<!-- /wp:column -->
 </div>

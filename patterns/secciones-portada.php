@@ -22,7 +22,8 @@ $secciones = array(
 	array( 'slug' => 'multideportivo',    'titulo' => __( 'Multideportivo', 'futbolbo' ),  'notas' => 3 ),
 );
 
-$query_id = 20;
+$query_id  = 20;
+$mostradas = 0;
 foreach ( $secciones as $seccion ) :
 	$categoria = get_term_by( 'slug', $seccion['slug'], 'category' );
 	if ( ! $categoria ) {
@@ -58,4 +59,10 @@ foreach ( $secciones as $seccion ) :
 </section>
 <!-- /wp:group -->
 	<?php
+	// Espacio B: entre la 2.ª sección (Selección) y la 3.ª (Fútbol Mundial).
+	if ( 2 === ++$mostradas ) :
+		?>
+<!-- wp:template-part {"slug":"anuncio-entre-secciones","area":"uncategorized"} /-->
+		<?php
+	endif;
 endforeach;

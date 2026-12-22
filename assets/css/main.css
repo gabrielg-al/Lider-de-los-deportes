@@ -55,9 +55,10 @@
 	border-bottom-color: var(--wp--preset--color--base);
 }
 
-/* Las 6 secciones solo caben en una línea desde 1080 px. Por debajo se usa
-   el botón de menú (WordPress lo cambia recién a los 600 px). */
-@media (min-width: 600px) and (max-width: 1079px) {
+/* Las 6 secciones y "Apóyanos" caben en una línea desde unos 1170 px. Con
+   margen, por debajo de 1200 px se usa el botón de menú (WordPress lo cambia
+   recién a los 600 px). */
+@media (min-width: 600px) and (max-width: 1199px) {
 	.site-header__menu .wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: flex;
 	}
@@ -375,13 +376,6 @@ h1.seccion-titulo {
 	margin-bottom: var(--wp--preset--spacing--40);
 }
 
-/* Espacio reservado para anuncios (aún sin red de anuncios): evita saltos (CLS) */
-.ad-slot {
-	display: flex;
-	justify-content: center;
-	min-height: 280px;
-	margin-block: var(--wp--preset--spacing--40);
-}
 
 /* ------------------------------------------------------------------
    Pie de página
@@ -676,4 +670,311 @@ body.category .news-grid .wp-block-post-terms {
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
 	}
+}
+
+/* ------------------------------------------------------------------
+   Carrusel de la portada (inc/carrusel.php, assets/js/carrusel.js)
+   Fila con desplazamiento horizontal y anclajes: se puede deslizar aunque
+   no cargue el JavaScript. Las flechas y puntos aparecen cuando carga.
+   ------------------------------------------------------------------ */
+.carrusel .wp-block-post-template {
+	display: flex;
+	gap: 0;
+	margin: 0;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	padding: 0;
+	position: relative; /* las diapositivas miden su posición desde aquí */
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.carrusel .wp-block-post-template::-webkit-scrollbar {
+	display: none;
+}
+
+.carrusel .wp-block-post-template > .wp-block-post {
+	flex: 0 0 100%;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.carrusel .wp-block-post-template {
+		scroll-behavior: smooth;
+	}
+}
+
+.carrusel__controles {
+	align-items: center;
+	display: flex;
+	gap: var(--wp--preset--spacing--10);
+	justify-content: center;
+	margin-top: var(--wp--preset--spacing--20);
+}
+
+.carrusel:not(.carrusel--listo) .carrusel__controles {
+	display: none;
+}
+
+.carrusel__flecha {
+	align-items: center;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 50%;
+	color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+	display: inline-flex;
+	height: 44px;
+	justify-content: center;
+	padding: 0;
+	width: 44px;
+}
+
+.carrusel__flecha:not(.carrusel__flecha--atras) svg {
+	transform: scaleX(-1);
+}
+
+.carrusel__flecha:hover:not(:disabled) {
+	border-color: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--primary);
+}
+
+.carrusel__flecha:disabled {
+	cursor: default;
+	opacity: 0.35;
+}
+
+.carrusel__puntos {
+	display: flex;
+}
+
+/* Botón de 32 × 44 px (fácil de tocar) con un punto de 10 px dentro */
+.carrusel__punto {
+	background: none;
+	border: 0;
+	cursor: pointer;
+	height: 44px;
+	padding: 0;
+	position: relative;
+	width: 32px;
+}
+
+.carrusel__punto::before {
+	background: var(--wp--preset--color--muted);
+	border-radius: 5px;
+	content: "";
+	height: 10px;
+	left: 50%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 10px;
+}
+
+.carrusel__punto[aria-current="true"]::before {
+	background: var(--wp--preset--color--primary);
+	width: 22px;
+}
+
+/* ------------------------------------------------------------------
+   Espacios publicitarios A, B, D y E (inc/anuncios.php)
+   Solo aparecen cuando la parte de plantilla tiene un anuncio. Cada uno
+   reserva su alto para que la página no salte mientras carga.
+   ------------------------------------------------------------------ */
+.espacio-publicitario {
+	box-sizing: border-box; /* el relleno lateral de A no debe ensanchar la página */
+	display: grid;
+	gap: 0.25rem;
+	justify-items: center;
+	margin-inline: auto;
+	max-width: 100%;
+}
+
+.espacio-publicitario__etiqueta {
+	color: var(--wp--preset--color--muted);
+	font-size: 0.8125rem;
+	margin: 0;
+}
+
+.espacio-publicitario__contenido {
+	display: grid;
+	justify-items: center;
+	width: 100%;
+}
+
+.espacio-publicitario__contenido > .wp-block-template-part > * {
+	margin-block: 0;
+}
+
+.espacio-publicitario img {
+	display: block;
+	height: auto;
+	max-width: 100%;
+}
+
+.espacio-publicitario .wp-block-image {
+	margin: 0;
+}
+
+/* A: debajo de la cabecera roja, en todas las páginas */
+.espacio-publicitario--a {
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30) 0;
+	width: min(100%, calc(728px + 2 * var(--wp--preset--spacing--30)));
+}
+
+.espacio-publicitario--a .espacio-publicitario__contenido {
+	min-height: 100px;
+}
+
+/* B: entre secciones de la portada */
+.espacio-publicitario--b {
+	margin-block-start: var(--wp--preset--spacing--60);
+	width: min(100%, 970px);
+}
+
+/* D: debajo de "Lo último". E: dentro de la nota */
+.espacio-publicitario--d,
+.espacio-publicitario--e {
+	width: min(100%, 300px);
+}
+
+.espacio-publicitario--d {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.wp-block-post-content.is-layout-constrained > .espacio-publicitario--e {
+	margin-block: var(--wp--preset--spacing--50);
+}
+
+:is(.espacio-publicitario--b, .espacio-publicitario--d, .espacio-publicitario--e) .espacio-publicitario__contenido {
+	min-height: 250px;
+}
+
+@media (min-width: 782px) {
+	.espacio-publicitario--a .espacio-publicitario__contenido {
+		min-height: 90px;
+	}
+}
+
+/* Estilos de imagen "Solo computadora" y "Solo teléfono" (banner por pantalla) */
+@media (max-width: 781px) {
+	.wp-block-image.is-style-solo-computadora {
+		display: none !important;
+	}
+}
+
+@media (min-width: 782px) {
+	.wp-block-image.is-style-solo-telefono {
+		display: none !important;
+	}
+}
+
+/* ------------------------------------------------------------------
+   Apóyanos: botón del menú, página de donaciones y banner F
+   ------------------------------------------------------------------ */
+
+/* Botón del menú: píldora blanca con texto rojo sobre la cabecera roja */
+.site-header__menu .menu-apoyanos > .wp-block-navigation-item__content {
+	background: var(--wp--preset--color--base);
+	border-bottom: 0;
+	border-radius: 999px;
+	color: var(--wp--preset--color--primary);
+	padding: 0.35em 0.9em;
+}
+
+.site-header__menu .menu-apoyanos > .wp-block-navigation-item__content:hover {
+	background: var(--wp--preset--color--surface);
+}
+
+/* En el menú del teléfono WordPress quita el relleno de los enlaces: la
+   píldora necesita el suyo para que el texto no toque los bordes */
+.site-header__menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .menu-apoyanos.wp-block-navigation-item > .wp-block-navigation-item__content {
+	padding: 0.3em 0.9em;
+}
+
+/* Página Apóyanos */
+.apoyanos {
+	gap: var(--wp--preset--spacing--50);
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.apoyanos__qr {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+	justify-items: center;
+	text-align: center;
+}
+
+.apoyanos__qr .wp-block-image {
+	margin: 0;
+	max-width: 320px;
+}
+
+.apoyanos__qr .wp-block-image img {
+	border-radius: 0; /* el QR necesita sus bordes rectos para leerse */
+}
+
+.apoyanos__qr .wp-element-caption {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.apoyanos__descargar {
+	margin: 0;
+}
+
+.apoyanos__titular {
+	font-weight: 700;
+	margin: 0;
+}
+
+.apoyanos__pasos li::marker {
+	font-family: var(--wp--preset--font-family--heading);
+}
+
+.apoyanos__montos {
+	background: var(--wp--preset--color--surface);
+	border-radius: 8px;
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+}
+
+.apoyanos__nota {
+	color: var(--wp--preset--color--muted);
+}
+
+/* Banner F "Apoya al Líder" al final de cada nota */
+.apoya {
+	align-items: center;
+	border: 2px solid var(--wp--preset--color--primary);
+	border-radius: 8px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--30);
+	justify-content: space-between;
+	margin-block-start: var(--wp--preset--spacing--50);
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+}
+
+.apoya__texto {
+	display: grid;
+	flex: 1 1 18rem;
+	gap: 0.25rem;
+}
+
+.apoya__texto p {
+	margin: 0;
+}
+
+.apoya__titulo {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.apoya__boton {
+	text-decoration: none;
+	white-space: nowrap;
 }

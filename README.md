@@ -13,13 +13,17 @@ futbolbo/
 │                           menú activo y shortcodes (compartir, migas, año)
 ├── inc/rendimiento.php     Prioridad y tamaño de las fotos, precarga de fuentes,
 │                           sin script de emojis
+├── inc/carrusel.php        Carrusel de la portada (con assets/js/carrusel.js)
+├── inc/anuncios.php        Espacios publicitarios A, B, D y E
 ├── DESIGN.md               Reglas de diseño: qué hay en theme.json y por qué
 ├── assets/css/main.css     CSS que theme.json no cubre
 ├── assets/fonts/           Oswald y Source Sans 3 (con sus licencias)
-├── parts/                  header.html (logo, menú, buscador), footer.html
+├── parts/                  header.html (logo, menú, buscador), footer.html y
+│                           anuncio-*.html (espacios publicitarios, vacíos)
 ├── templates/              front-page, home, single, category, tag, archive,
 │                           search, page, 404, index
-├── patterns/               portada-principal, secciones-portada, grilla-noticias
+├── patterns/               portada-principal, secciones-portada, grilla-noticias,
+│                           pagina-apoyanos
 └── styles/sections/        Estilos de bloque: tarjeta, superficie, seccion-oscura
 ```
 

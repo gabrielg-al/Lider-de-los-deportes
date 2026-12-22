@@ -260,6 +260,10 @@
 	},
 	"templateParts": [
 		{ "name": "header", "title": "Cabecera", "area": "header" },
-		{ "name": "footer", "title": "Pie de página", "area": "footer" }
+		{ "name": "footer", "title": "Pie de página", "area": "footer" },
+		{ "name": "anuncio-cabecera", "title": "Publicidad A: cabecera (728 × 90 / 320 × 100)", "area": "uncategorized" },
+		{ "name": "anuncio-entre-secciones", "title": "Publicidad B: entre secciones (970 × 250 / 300 × 250)", "area": "uncategorized" },
+		{ "name": "anuncio-lo-ultimo", "title": "Publicidad D: Lo último (300 × 250)", "area": "uncategorized" },
+		{ "name": "anuncio-nota", "title": "Publicidad E: dentro de la nota (300 × 250)", "area": "uncategorized" }
 	]
 }

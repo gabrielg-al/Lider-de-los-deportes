@@ -3,7 +3,7 @@ Contributors: gabrielgonzales
 Requires at least: 6.9
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,11 @@ Requiere Rank Math SEO para que las URLs y las migas coincidan con las del sitio
 Las decisiones de diseño están en DESIGN.md.
 
 == Changelog ==
+
+= 1.1.0 =
+* Carrusel con las 5 notas más recientes en la portada.
+* Espacios publicitarios A (cabecera), B (entre secciones), D (Lo último) y E (dentro de la nota): partes de plantilla que se llenan desde el Editor del sitio y no se muestran vacías.
+* Página Apóyanos (diseño para páginas nuevas) con QR y botón "Descargar QR", botón "Apóyanos" en el menú y banner "Apoya al Líder" al final de cada nota.
 
 = 1.0.0 =
 * Primera versión: sistema de diseño, plantillas de todas las páginas, rendimiento, SEO y accesibilidad.

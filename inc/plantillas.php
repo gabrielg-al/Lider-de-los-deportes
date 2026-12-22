@@ -75,7 +75,7 @@ add_filter(
  * - "futbolboRelacionadas": true             → notas de la misma categoría
  *   principal que la nota abierta, sin repetirla.
  * - "futbolboSinPortada": true               → sin notas ya mostradas más
- *   arriba en la portada: las 4 de arriba (principal y secundarias) y las de
+ *   arriba en la portada: las 8 de arriba (5 del carrusel y 3 secundarias) y las de
  *   las secciones anteriores. Una nota en varias categorías aparecía hasta en
  *   tres secciones.
  */
@@ -96,7 +96,7 @@ add_filter(
 				$mostradas = get_posts(
 					array(
 						'post_type'           => 'post',
-						'numberposts'         => 4,
+						'numberposts'         => 8,
 						'fields'              => 'ids',
 						'ignore_sticky_posts' => true,
 					)
@@ -153,6 +153,22 @@ add_filter(
 add_filter(
 	'render_block_core/navigation-link',
 	function ( $html, $block ) {
+		// "Apóyanos" solo aparece si existe la página, y apunta a su dirección real.
+		if ( str_contains( ' ' . ( $block['attrs']['className'] ?? '' ) . ' ', ' menu-apoyanos ' ) ) {
+			$pagina = futbolbo_pagina_apoyanos();
+			if ( ! $pagina ) {
+				return '';
+			}
+			$p = new WP_HTML_Tag_Processor( $html );
+			if ( $p->next_tag( 'a' ) ) {
+				$p->set_attribute( 'href', get_permalink( $pagina ) );
+				if ( is_page( $pagina->ID ) ) {
+					$p->set_attribute( 'aria-current', 'page' );
+				}
+			}
+			return $p->get_updated_html();
+		}
+
 		$url = $block['attrs']['url'] ?? '';
 		if ( '' === $url ) {
 			return $html;
@@ -261,6 +277,7 @@ function futbolbo_html_migas() {
  *
  * - "futbolbo-compartir" → botones para compartir.
  * - "futbolbo-migas"     → ruta de navegación.
+ * - "futbolbo-apoya"     → banner "Apoya al Líder" (solo si existe la página Apóyanos).
  *
  * Se usa esto y no shortcodes porque los shortcodes son terreno de plugins: si
  * alguien los pegara en una nota, dejarían de funcionar al cambiar de tema.
@@ -274,6 +291,9 @@ add_filter(
 		}
 		if ( str_contains( $clases, ' futbolbo-migas ' ) ) {
 			return futbolbo_html_migas();
+		}
+		if ( str_contains( $clases, ' futbolbo-apoya ' ) ) {
+			return futbolbo_html_apoya();
 		}
 		return $html;
 	},
@@ -317,4 +337,64 @@ add_action(
 			)
 		);
 	}
+);
+
+/**
+ * La página Apóyanos (dirección /apoyanos/), si está publicada.
+ *
+ * @return WP_Post|null
+ */
+function futbolbo_pagina_apoyanos() {
+	static $pagina = false;
+	if ( false === $pagina ) {
+		$encontrada = get_page_by_path( 'apoyanos' );
+		$pagina     = ( $encontrada && 'publish' === $encontrada->post_status ) ? $encontrada : null;
+	}
+	return $pagina;
+}
+
+/**
+ * Banner "Apoya al Líder" (espacio F) al final de cada nota. No se vende: es la
+ * campaña propia de donaciones y lleva a la página Apóyanos.
+ *
+ * @return string HTML, o vacío si la página no existe todavía.
+ */
+function futbolbo_html_apoya() {
+	$pagina = futbolbo_pagina_apoyanos();
+	if ( ! $pagina || ! is_singular( 'post' ) ) {
+		return '';
+	}
+	return sprintf(
+		'<aside class="apoya" aria-label="%1$s"><div class="apoya__texto"><p class="apoya__titulo">%1$s</p><p>%2$s</p></div><a class="wp-element-button apoya__boton" href="%3$s">%4$s</a></aside>',
+		esc_html__( 'Apoya al Líder de los Deportes', 'futbolbo' ),
+		esc_html__( '¿Te gustó la nota? Ayúdanos a seguir con una donación por QR desde tu banco.', 'futbolbo' ),
+		esc_url( get_permalink( $pagina ) ),
+		esc_html__( 'Apoyar con QR', 'futbolbo' )
+	);
+}
+
+/**
+ * Botón "Descargar QR" debajo de la imagen con la clase "qr-apoyanos". En el
+ * teléfono no se puede escanear la propia pantalla: se guarda la imagen y se
+ * sube desde la galería en la app del banco.
+ */
+add_filter(
+	'render_block_core/image',
+	function ( $html, $block ) {
+		if ( ! str_contains( ' ' . ( $block['attrs']['className'] ?? '' ) . ' ', ' qr-apoyanos ' ) ) {
+			return $html;
+		}
+		$p = new WP_HTML_Tag_Processor( $html );
+		if ( ! $p->next_tag( 'img' ) || ! $p->get_attribute( 'src' ) ) {
+			return ''; // Todavía no se subió el QR.
+		}
+		$archivo = ! empty( $block['attrs']['id'] ) ? wp_get_attachment_url( (int) $block['attrs']['id'] ) : $p->get_attribute( 'src' );
+		return $html . sprintf(
+			'<p class="apoyanos__descargar"><a class="wp-element-button" href="%1$s" download="qr-el-lider-de-los-deportes">%2$s</a></p>',
+			esc_url( $archivo ),
+			esc_html__( 'Descargar QR', 'futbolbo' )
+		);
+	},
+	10,
+	2
 );
